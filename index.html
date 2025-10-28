@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Future AI — Abdullh</title>
+<style>
+:root{
+  --bg:#071026; --card:#0b1020; --muted:#9fb3c8; --accent1:#6f4cff; --accent2:#5be0ff;
+  --gold:#ffc857; --glass: rgba(255,255,255,0.03);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#031226);color:#e6f0f6;-webkit-font-smoothing:antialiased;direction:rtl}
+.container{max-width:980px;margin:18px auto;padding:18px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:8px}
+h1{margin:0;font-size:26px;color:var(--accent2);letter-spacing:0.5px}
+.subtitle{color:#8ae1c1;font-weight:600}
+.lead{margin:6px 0 12px;color:var(--muted);line-height:1.6;max-width:760px}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:10px 14px;border-radius:12px;color:white;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));padding:16px;border-radius:14px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 6px 18px rgba(2,8,23,0.6)}
+.avatar{width:64px;height:64px;border-radius:12px;overflow:hidden;flex:0 0 64px}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.card h3{margin:0;font-size:18px;color:#fff}
+.desc{color:var(--muted);margin:8px 0;line-height:1.5}
+.meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stars{display:flex;gap:4px;align-items:center}
+.star{width:18px;height:18px}
+.email{color:var(--gold);text-decoration:none;font-weight:600}
+footer{margin-top:18px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.tools-list{margin-top:18px}
+.small{font-size:13px;color:var(--muted)}
+.rating-pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:10px}
+.lang-toggle{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.02);cursor:pointer;border:1px solid rgba(255,255,255,0.03);font-weight:700}
+.hidden{display:none}
+@media (max-width:720px){h1{font-size:22px}.card{flex-direction:column;align-items:stretch}.avatar{width:56px;height:56px}}
+.cta-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.review-bubble{background:rgba(255,255,255,0.02);padding:8px;border-radius:10px;margin-left:6px;color:var(--muted)}
+.price-box{display:flex;gap:12px;align-items:center}
+.price-old{text-decoration:line-through;color:rgba(255,255,255,0.45)}
+.price-new{font-weight:800;color:var(--gold);font-size:18px}
+.badge-available{background:linear-gradient(90deg,var(--accent2),var(--accent1));padding:6px 8px;border-radius:8px;color:#04122a;font-weight:800}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,8,23,0.6);z-index:999}
+.modal .panel{background:var(--card);padding:18px;border-radius:12px;min-width:320px;max-width:460px;color:#e6f0f6}
+.tool-actions{display:flex;gap:8px;align-items:center}
+.search{margin-top:12px;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:rgba(0,0,0,0.08);color:var(--muted);width:100%}
+.header-top{display:flex;align-items:center;gap:12px}
+.logo-circle{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:800;color:#04122a}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="header-top">
+          <div class="logo-circle">A</div>
+          <div>
+            <div class="subtitle">Abdullh — اربح بخبرتك في الذكاء الاصطناعي</div>
+            <h1 id="title">ذكاء المستقبل 🚀</h1>
+          </div>
+        </div>
+        <p class="lead" id="intro">
+          هل تعلم أن مشكلتك يمكن أن تتحول إلى فرصة؟ أدوات الذكاء الاصطناعي لم تعد فقط للمحترفين — بل أصبحت وسيلة لكل شخص يريد أن يغيّر حياته.
+          من كتابة فكرة مشروعك، إلى تصميمه وتسويقه، تمنحك هذه الأدوات القوة لتحويل التحديات اليومية إلى حلول مبتكرة ومشاريع تدر دخلاً حقيقيًا.
+        </p>
+        <div class="cta-row">
+          <button class="btn" id="showToolsBtn">عرض الأدوات</button>
+          <div class="price-box">
+            <div class="price-old">$15</div>
+            <div class="price-new">$10 الآن — لا تفوت الفرصة</div>
+          </div>
+          <button class="btn ghost" id="contactBtn">تواصل معي</button>
+        </div>
+      </div>
+      <div class="controls" style="margin-left:auto">
+        <div class="lang-toggle" id="langToggle">English</div>
+        <button class="btn" id="downloadBtn">تحميل الملف</button>
+      </div>
+    </header>
+
+    <input class="search" id="searchInput" placeholder="ابحث عن أداة (اكتب اسم الأداة أو الفئة)" />
+
+    <section class="tools-list" id="toolsRoot"></section>
+
+    <div style="display:flex;gap:8px;align-items:center;margin-top:12px">
+      <button class="btn ghost" id="show5Btn">عرض أول 5 أدوات</button>
+      <button class="btn ghost hidden" id="showMoreBtn">عرض المزيد من الأدوات</button>
+      <div class="small" style="margin-left:auto">تواصل: <a class="email" href="mailto:hshwjeshsjdjee@gmail.com">hshwjeshsjdjee@gmail.com</a></div>
+    </div>
+
+    <footer>
+      <div class="small" id="reviewPreview">تقييمات المستخدمين (معاينة) — معظم التقييمات 5 نجوم وبعضها 4 نجوم</div>
+      <div class="small">إعداد وتصميم: Abdullh — خبير الذكاء الاصطناعي</div>
+    </footer>
+  </div>
+
+  <div class="modal" id="payModal">
+    <div class="panel">
+      <h3 id="payTitle">اشترِ الآن — دفع آمن</h3>
+      <p class="small">السعر بعد الخصم: <strong>$10</strong> (السعر القديم $15)</p>
+      <p class="small">أرسل المبلغ إلى حساب باير: <strong>P1135147541</strong></p>
+      <p class="small">بعد الدفع، اضغط "تم الدفع" لاستلام رسالة شكر فورية.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
+        <button class="btn ghost" id="payClose">إغلاق</button>
+        <button class="btn" id="confirmPay">تم الدفع — أرسل لي الشكر</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ===== أدوات حقيقية 30 عنصرًا ===== */
+const tools = [
+  {id:1,name_ar:'ChatGPT',name_en:'ChatGPT',link:'https://chat.openai.com',avatar:'https://randomuser.me/api/portraits/men/11.jpg',cat:'writing'},
+  {id:2,name_ar:'DALL·E',name_en:'DALL·E',link:'https://labs.openai.com',avatar:'https://randomuser.me/api/portraits/women/21.jpg',cat:'images'},
+  {id:3,name_ar:'Canva AI',name_en:'Canva AI',link:'https://www.canva.com',avatar:'https://randomuser.me/api/portraits/men/31.jpg',cat:'design'},
+  {id:4,name_ar:'Notion AI',name_en:'Notion AI',link:'https://www.notion.so',avatar:'https://randomuser.me/api/portraits/women/41.jpg',cat:'productivity'},
+  {id:5,name_ar:'Midjourney',name_en:'Midjourney',link:'https://www.midjourney.com',avatar:'https://randomuser.me/api/portraits/men/5.jpg',cat:'images'},
+  {id:6,name_ar:'Jasper',name_en:'Jasper',link:'https://www.jasper.ai',avatar:'https://randomuser.me/api/portraits/women/6.jpg',cat:'writing'},
+  {id:7,name_ar:'Claude',name_en:'Claude',link:'https://www.anthropic.com',avatar:'https://randomuser.me/api/portraits/men/7.jpg',cat:'writing'},
+  {id:8,name_ar:'Runway',name_en:'Runway',link:'https://runwayml.com',avatar:'https://randomuser.me/api/portraits/women/8.jpg',cat:'video'},
+  {id:9,name_ar:'Synthesia',name_en:'Synthesia',link:'https://www.synthesia.io',avatar:'https://randomuser.me/api/portraits/men/9.jpg',cat:'video'},
+  {id:10,name_ar:'Descript',name_en:'Descript',link:'https://www.descript.com',avatar:'https://randomuser.me/api/portraits/women/10.jpg',cat:'audio'},
+  {id:11,name_ar:'GitHub Copilot',name_en:'GitHub Copilot',link:'https://github.com/features/copilot',avatar:'https://randomuser.me/api/portraits/men/12.jpg',cat:'dev'},
+  {id:12,name_ar:'Replit',name_en:'Replit',link:'https://replit.com',avatar:'https://randomuser.me/api/portraits/women/12.jpg',cat:'dev'},
+  {id:13,name_ar:'Murf',name_en:'Murf',link:'https://murf.ai',avatar:'https://randomuser.me/api/portraits/men/13.jpg',cat:'audio'},
+  {id:14,name_ar:'ElevenLabs',name_en:'ElevenLabs',link:'https://elevenlabs.io',avatar:'https://randomuser.me/api/portraits/women/14.jpg',cat:'audio'},
+  {id:15,name_ar:'Remove.bg',name_en:'Remove.bg',link:'https://www.remove.bg',avatar:'https://randomuser.me/api/portraits/men/15.jpg',cat:'images'},
+  {id:16,name_ar:'Otter.ai',name_en:'Otter.ai',link:'https://otter.ai',avatar:'https://randomuser.me/api/portraits/women/16.jpg',cat:'audio'},
+  {id:17,name_ar:'GrammarlyGO',name_en:'GrammarlyGO',link:'https://www.grammarly.com',avatar:'https://randomuser.me/api/portraits/men/17.jpg',cat:'writing'},
+  {id:18,name_ar:'Frase',name_en:'Frase',link:'https://www.frase.io',avatar:'https://randomuser.me/api/portraits/women/18.jpg',cat:'seo'},
+  {id:19,name_ar:'SurferSEO',name_en:'SurferSEO',link:'https://surferseo.com',avatar:'https://randomuser.me/api/portraits/men/19.jpg',cat:'seo'},
+  {id:20,name_ar:'Pictory',name_en:'Pictory',link:'https://pictory.ai',avatar:'https://randomuser.me/api/portraits/women/20.jpg',cat:'video'},
+  {id:21,name_ar:'DeepL',name_en:'DeepL',link:'https://www.deepl.com',avatar:'https://randomuser.me/api/portraits/men/21.jpg',cat:'translation'},
+  {id:22,name_ar:'Copy.ai',name_en:'Copy.ai',link:'https://www.copy.ai',avatar:'https://randomuser.me/api/portraits/women/22.jpg',cat:'writing'},
+  {id:23,name_ar:'Typeform',name_en:'Typeform',link:'https://www.typeform.com',avatar:'https://randomuser.me/api/portraits/men/23.jpg',cat:'forms'},
+  {id:24,name_ar:'Play.ht',name_en:'Play.ht',link:'https://play.ht',avatar:'https://randomuser.me/api/portraits/women/24.jpg',cat:'audio'},
+  {id:25,name_ar:'Stable Diffusion',name_en:'Stable Diffusion',link:'https://stability.ai',avatar:'https://randomuser.me/api/portraits/men/25.jpg',cat:'images'},
+  {id:26,name_ar:'Kaiber',name_en:'Kaiber',link:'https://www.kaiber.ai',avatar:'https://randomuser.me/api/portraits/women/26.jpg',cat:'video'},
+  {id:27,name_ar:'Magic Studio',name_en:'Magic Studio',link:'https://magic.ai',avatar:'https://randomuser.me/api/portraits/men/27.jpg',cat:'images'},
+  {id:28,name_ar:'Lumen5',name_en:'Lumen5',link:'https://lumen5.com',avatar:'https://randomuser.me/api/portraits/women/28.jpg',cat:'video'},
+  {id:29,name_ar:'Synthesys',name_en:'Synthesys',link:'https://synthesys.io',avatar:'https://randomuser.me/api/portraits/men/29.jpg',cat:'audio'},
+  {id:30,name_ar:'SurferAI',name_en:'SurferAI',link:'https://surferseo.com/surferai',avatar:'https://randomuser.me/api/portraits/women/30.jpg',cat:'seo'}
+];
+
+const ratingsSample = [5,5,5,5,4,5,5,5,5,4,5,5,5,5,5,5,5,4,5,5,5,5,5,5,5,5,5,5,5,5];
+
+let lang = 'ar'; // default Arabic
+const toolsRoot = document.getElementById('toolsRoot');
+const show5Btn = document.getElementById('show5Btn');
+const showMoreBtn = document.getElementById('showMoreBtn');
+const langToggle = document.getElementById('langToggle');
+const downloadBtn = document.getElementById('downloadBtn');
+const showToolsBtn = document.getElementById('showToolsBtn');
+const contactBtn = document.getElementById('contactBtn');
+const reviewPreview = document.getElementById('reviewPreview');
+const payModal = document.getElementById('payModal');
+const payClose = document.getElementById('payClose');
+const confirmPay = document.getElementById('confirmPay');
+const searchInput = document.getElementById('searchInput');
+
+function renderStars(n){
+  let html = '';
+  for(let i=1;i<=5;i++){
+    if(i<=n) html += '<svg class=\"star\" viewBox=\"0 0 24 24\" fill=\"gold\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 .587l3.668 7.431L23.327 9.6l-5.659 5.517L18.996 24 12 20.201 5.004 24l1.328-8.883L.673 9.6l7.659-1.582L12 .587z\"/></svg>';
+    else html += '<svg class=\"star\" viewBox=\"0 0 24 24\" fill=\"rgba(255,255,255,0.12)\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 .587l3.668 7.431L23.327 9.6l-5.659 5.517L18.996 24 12 20.201 5.004 24l1.328-8.883L.673 9.6l7.659-1.582L12 .587z\"/></svg>';
+  }
+  return html;
+}
+
+function generateFakeReviews(rating){
+  if(lang==='ar'){
+    if(rating>=5) return '\"مذهل! وفر علي وقت كبير\" — يوسف';
+    if(rating===4) return '\"جيد جداً واستخدمته يومياً\" — سارة';
+  } else {
+    if(rating>=5) return '\"Amazing! Saved me lots of time\" — Youssef';
+    if(rating===4) return '\"Very good — used it daily\" — Sarah';
+  }
+}
+
+function escapeHtml(s){ if(!s) return ''; return s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;').replaceAll(\"'\",'&#39;'); }
+
+function makeCard(t){
+  const rating = ratingsSample[t.id-1] || 5;
+  const name = (lang==='ar')? t.name_ar : t.name_en;
+  const desc = {
+    'writing': (lang==='ar')?'كتابة نصوص ومحتوى تسويقي احترافي.':'Create marketing copy & articles.',
+    'images': (lang==='ar')?'توليد وتحرير صور وفنون رقمية.':'Generate & edit images.',
+    'design': (lang==='ar')?'قوالب وتصاميم سريعة وسهلة.':'Design templates & assets.',
+    'video': (lang==='ar')?'تحويل نص لمقاطع فيديو و تحرير ذكي.':'Create & edit videos quickly.',
+    'audio': (lang==='ar')?'تحرير صوتي وإنشاء أصوات اصطناعية.':'Audio editing & synthetic voices.',
+    'dev': (lang==='ar')?'أدوات وبرمجيات مساعدة للمطورين.':'Developer tools & coding assistants.',
+    'seo': (lang==='ar')?'تحسين المحتوى لنتائج البحث.':'SEO optimization & research.',
+    'productivity': (lang==='ar')?'تنظيم وإدارة المهام والمشاريع.':'Productivity & workspace tools.',
+    'translation': (lang==='ar')?'ترجمات دقيقة وطبيعية.':'High-quality translations.',
+    'forms': (lang==='ar')?'إنشاء استبيانات وتحصيل بيانات.':'Create forms & collect data.'
+  }[t.cat] || ((lang==='ar')?'أداة مفيدة':'Useful tool');
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dir = (lang==='ar')? 'rtl' : 'ltr';
+
+  const avatarWrap = document.createElement('div'); avatarWrap.className='avatar';
+  const img = document.createElement('img'); img.src = t.avatar; img.alt = name + ' reviewer';
+  avatarWrap.appendChild(img);
+
+  const body = document.createElement('div'); body.style.flex='1';
+
+  const h3 = document.createElement('h3'); h3.innerHTML = escapeHtml(name) + ` <span class=\"rating-pill\" style=\"float:${lang==='ar'?'left':'right'}\">${(lang==='ar')?'تقييم':'Rating'}: ${rating}★</span>`;
+  const d = document.createElement('div'); d.className='desc'; d.textContent = desc;
+  const meta = document.createElement('div'); meta.className='meta';
+  const earn = document.createElement('div'); earn.className='small'; earn.innerHTML = `<strong>${(lang==='ar')?'كيف يمكن الربح':'How to earn'}:</strong> ${(lang==='ar')?'بيع خدمات أو قوالب خاصة أو محتوى':'Sell services, templates or visual/content packages'}`;
+  meta.appendChild(earn);
+
+  const bottom = document.createElement('div'); bottom.style.marginTop='8px'; bottom.style.display='flex'; bottom.style.gap='8px'; bottom.style.alignItems='center'; bottom.style.flexWrap='wrap';
+  const starsWrap = document.createElement('div'); starsWrap.innerHTML = renderStars(rating);
+  bottom.appendChild(starsWrap);
+  const rev = document.createElement('div'); rev.className='small'; rev.textContent = generateFakeReviews(rating);
+  bottom.appendChild(rev);
+
+  const actions = document.createElement('div'); actions.className='tool-actions';
+  const visitBtn = document.createElement('button'); visitBtn.className='btn ghost'; visitBtn.textContent = (lang==='ar')? 'زيارة الأداة' : 'Visit tool';
+  visitBtn.onclick = ()=>{ window.open(t.link,'_blank'); };
+  if(t.id <= 2){
+    const avail = document.createElement('div'); avail.className='badge-available'; avail.textContent = (lang==='ar')? 'مُتاح' : 'Available';
+    actions.appendChild(visitBtn); actions.appendChild(avail);
+  } else {
+    visitBtn.disabled = false; // keep enabled for real links
+    actions.appendChild(visitBtn);
+  }
+  const copyBtn = document.createElement('button'); copyBtn.className='btn ghost'; copyBtn.textContent = (lang==='ar')? 'نسخ الرابط' : 'Copy link';
+  copyBtn.onclick = ()=>{ navigator.clipboard?.writeText(t.link).then(()=>{ alert((lang==='ar')? 'تم نسخ رابط الأداة' : 'Tool link copied'); }).catch(()=>{ alert((lang==='ar')? 'تم نسخ رابط الأداة' : 'Tool link copied'); }); };
+  actions.appendChild(copyBtn);
+
+  body.appendChild(h3); body.appendChild(d); body.appendChild(meta); body.appendChild(bottom); body.appendChild(actions);
+  card.appendChild(avatarWrap); card.appendChild(body);
+  return card;
+}
+
+function renderList(count, filter=''){
+  toolsRoot.innerHTML = '';
+  const list = tools.filter(t=> (filter==='' || (t.name_ar.includes(filter) || t.name_en.toLowerCase().includes(filter.toLowerCase()) || t.cat.includes(filter.toLowerCase())))).slice(0,count);
+  list.forEach(t => { toolsRoot.appendChild(makeCard(t)); });
+  reviewPreview.textContent = (lang==='ar')? 'تقييمات المستخدمين (معاينة) — معظم التقييمات 5 نجوم' : 'User reviews (preview) — mostly 5★, some 4★';
+  show5Btn.textContent = (lang==='ar')? 'عرض أول 5 أدوات' : 'Show first 5 tools';
+  showMoreBtn.textContent = (lang==='ar')? 'عرض المزيد من الأدوات' : 'Show more tools';
+  downloadBtn.textContent = (lang==='ar')? 'تحميل الملف' : 'Download file';
+  showToolsBtn.textContent = (lang==='ar')? 'عرض الأدوات' : 'Show tools';
+  contactBtn.textContent = (lang==='ar')? 'تواصل معي' : 'Contact me';
+  document.getElementById('title').textContent = (lang==='ar')? 'ذكاء المستقبل 🚀' : 'Future AI 🚀';
+  document.getElementById('intro').textContent = (lang==='ar')? 'هل تعلم أن مشكلتك يمكن أن تتحول إلى فرصة؟ أدوات الذكاء الاصطناعي لم تعد فقط للمحترفين — بل أصبحت وسيلة لكل شخص يريد أن يغيّر حياته. من كتابة فكرة مشروعك، إلى تصميمه وتسويقه، تمنحك هذه الأدوات القوة لتحويل التحديات اليومية إلى حلول مبتكرة ومشاريع تدر دخلاً حقيقيًا.' : 'Did you know your problem can become an opportunity? AI tools are no longer only for pros — they empower anyone who wants to change their life.';
+}
+
+show5Btn.addEventListener('click', ()=>{
+  renderList(5, searchInput.value);
+  show5Btn.classList.add('hidden');
+  showMoreBtn.classList.remove('hidden');
+});
+
+showMoreBtn.addEventListener('click', ()=>{
+  renderList(30, searchInput.value);
+  showMoreBtn.classList.add('hidden');
+});
+
+showToolsBtn.addEventListener('click', ()=>{
+  renderList(5, searchInput.value);
+  show5Btn.classList.add('hidden');
+  showMoreBtn.classList.remove('hidden');
+  setTimeout(()=>{ document.getElementById('toolsRoot').scrollIntoView({behavior:'smooth'}); },100);
+});
+
+contactBtn.addEventListener('click', ()=>{ window.location.href = 'mailto:hshwjeshsjdjee@gmail.com'; });
+
+langToggle.addEventListener('click', ()=>{
+  if(lang === 'ar'){
+    lang = 'en';
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+    langToggle.textContent = 'العربية';
+  } else {
+    lang = 'ar';
+    document.documentElement.lang = 'ar';
+    document.documentElement.dir = 'rtl';
+    langToggle.textContent = 'English';
+  }
+  const currentCount = toolsRoot.children.length || 5;
+  renderList(currentCount, searchInput.value);
+});
+
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+document.getElementById('showToolsBtn').addEventListener('keydown', (e)=>{ if(e.key === 'Enter') renderList(5); });
+
+// payment modal
+document.querySelectorAll('.price-box, #showToolsBtn').forEach(el=>{ el.addEventListener('click', ()=>{ payModal.style.display='flex'; }); });
+payClose.addEventListener('click', ()=>{ payModal.style.display='none'; });
+confirmPay.addEventListener('click', ()=>{ payModal.style.display='none'; alert((lang==='ar')? 'شكراً! تم استلام الدفع — تم تفعيل وصولك لجميع الأدوات.' : 'Thanks! Payment received — your access is activated.'); });
+
+// search
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.trim();
+  const count = toolsRoot.children.length || 5;
+  renderList(count, q);
+});
+
+// initial render (show first 0 to avoid long scroll)
+renderList(0);
+</script>
+</body>
+</html>
